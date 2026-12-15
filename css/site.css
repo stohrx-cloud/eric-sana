@@ -26,7 +26,7 @@ ul, ol { padding: 0; list-style: none; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- type roles ---------- */
-.display { font-family: var(--serif); font-weight: 400; font-size: var(--display); line-height: .98; letter-spacing: -.02em; font-variation-settings: "opsz" 96; }
+.display { font-family: var(--serif); font-weight: 400; font-size: var(--display); line-height: .98; letter-spacing: -.02em; }
 .title { font-family: var(--serif); font-weight: 400; font-size: var(--title); line-height: 1.08; letter-spacing: -.01em; }
 .quote { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: var(--quote); line-height: 1.22; }
 .lede { font-size: 1.125rem; line-height: 1.55; max-width: 34em; }

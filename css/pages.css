@@ -223,6 +223,169 @@ main > section + section { margin-top: var(--section); }
   .lk:nth-child(even) { margin-left: 18%; }
 }
 
+/* ================= SHOP ================= */
+/* The name huge on his green with the filters under it; then the pieces edge to edge, four pixels apart. */
+.shop-head {
+  padding-top: calc(var(--header) + clamp(3rem, 7vw, 6rem)); padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--bottle); color: var(--paper);
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--s4); align-items: end;
+}
+.shop-title { grid-column: 1 / span 9; font-family: var(--serif); font-weight: 400; font-size: clamp(3.5rem, 9.4vw, 10.5rem); line-height: .86; letter-spacing: -.025em; font-variation-settings: "opsz" 96; }
+.shop-count { grid-column: 10 / -1; justify-self: end; font-size: 1.1875rem; opacity: .8; font-variant-numeric: lining-nums; }
+.filters { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; }
+.filter { font-size: 1.0625rem; padding: .55rem 0; color: rgba(244, 241, 234, .7); box-shadow: inset 0 -1px 0 transparent; transition: color var(--t-fast) var(--curve), box-shadow var(--t-fast) var(--curve); }
+.filter:hover { color: var(--paper); }
+.filter[aria-pressed="true"] { color: var(--paper); box-shadow: inset 0 -1px 0 var(--paper); }
+.shop-head :focus-visible { outline-color: var(--paper); }
+main > section.shop { margin-top: 4px; padding: 0; }
+.shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5) 4px; }
+.shop-tile { display: block; }
+.shop-name, .shop-price { padding: 0 clamp(1rem, 1.6vw, 1.5rem); }
+.shop-name { margin-top: .9rem; font-family: var(--serif); font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.25; }
+.shop-price { margin-top: .2rem; color: var(--quiet); }
+.shop-price .was { margin-right: .4rem; }
+a.shop-tile:hover .shop-name { text-decoration: underline 1px; text-underline-offset: .22em; }
+@media (max-width: 760px) {
+  .shop-head { grid-template-columns: 1fr; row-gap: var(--s3); }
+  .shop-title, .shop-count, .filters { grid-column: 1; justify-self: start; }
+  .shop-title { font-size: clamp(3rem, 15vw, 5rem); }
+  /* One swipe row: a wrap that depends on text width would move the grid when the font arrives. */
+  .filters { justify-self: stretch; min-width: 0; flex-wrap: nowrap; gap: 1.25rem; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--edge)); padding-right: var(--edge); }
+  .filters::-webkit-scrollbar { display: none; }
+  .filter { flex: none; white-space: nowrap; }
+  .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s4); }
+  .shop-name { font-size: 1rem; }
+  .shop-price { font-size: .9375rem; }
+}
+
+/* ================= SIGNATURE PAGES ================= */
+/* One layout for the Essential Shirt and the Executive Hoodie: the look-page opening, why it exists in his words,
+   three facts on ink, the details edge to edge with captions under them, the versions as shop tiles. */
+.story-why { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; }
+.why-pic { grid-column: 1 / span 5; }
+.why-pic .frame { max-width: var(--cap, none); }
+.why-text { grid-column: 7 / span 6; display: grid; gap: var(--s3); justify-items: start; }
+.why-head { margin: 0; }
+.why-say { font-family: var(--serif); font-size: clamp(1.3125rem, 1.85vw, 1.875rem); line-height: 1.25; max-width: 24em; }
+.why-sign { font-size: 1.0625rem; color: var(--quiet); }
+
+.facts { background: var(--ink); color: var(--paper); padding-top: var(--section); padding-bottom: var(--section); }
+.facts-title, .story-details > .title, .versions > .title { font-family: var(--serif); font-weight: 400; font-size: clamp(2.5rem, 4.6vw, 4.75rem); line-height: .95; letter-spacing: -.015em; }
+.facts-title { margin-bottom: var(--s5); }
+.facts-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4) var(--gap); }
+.facts-list li { display: grid; gap: 1rem; align-content: start; padding-top: var(--s3); box-shadow: inset 0 1px 0 rgba(244, 241, 234, .22); }
+.fact { font-family: var(--serif); font-size: clamp(2.25rem, 3.2vw, 3.25rem); line-height: 1.02; letter-spacing: -.015em; }
+.fact-line { opacity: .75; font-size: 1.0625rem; max-width: 22em; }
+
+main > section.story-details, main > section.versions { padding-left: 0; padding-right: 0; }
+.story-details > .title, .versions > .title { padding: 0 var(--edge); margin-bottom: var(--s4); }
+.details-row { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 4px; }
+.detail { margin: 0; }
+.detail .frame { aspect-ratio: 1 / 1; }
+.detail .caption { padding: 0 clamp(1rem, 1.6vw, 1.5rem); }
+.versions-row { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: var(--s4) 4px; }
+
+@media (max-width: 1100px) {
+  .facts-list { grid-template-columns: 1fr; }
+  .facts-list li { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; }
+}
+@media (max-width: 760px) {
+  .story-why { grid-template-columns: 1fr; row-gap: var(--s4); }
+  .why-pic, .why-text { grid-column: 1; }
+  .why-pic { width: 82%; }
+  .facts-list li { grid-template-columns: 1fr; }
+  .fact { font-size: clamp(2rem, 9vw, 2.75rem); }
+  .details-row, .versions-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* three across becomes one wide then two */
+  .details-row > :first-child:nth-last-child(3), .versions-row > :first-child:nth-last-child(3) { grid-column: 1 / -1; }
+}
+
+/* ================= WITH ERIC ================= */
+/* The look-page opening with his portrait; his story; three of his videos on ink;
+   the four services, each closing on its one action; the booking request on his green. */
+.eric-quote { justify-self: end; margin: 0; max-width: 13em; font-family: var(--serif); font-size: clamp(1.75rem, 2.6vw, 2.75rem); line-height: 1.12; }
+.eric-quote footer { margin-top: 1rem; font-family: var(--sans); color: var(--paper); opacity: .72; }
+
+.eric-story { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+.eric-story > .title { grid-column: 1 / span 4; font-size: clamp(2.5rem, 4.6vw, 4.75rem); line-height: .95; letter-spacing: -.015em; }
+.story-text { grid-column: 6 / span 7; display: grid; gap: 1.1rem; max-width: 40em; }
+.story-text p { font-size: 1.1875rem; line-height: 1.6; }
+.story-text p:first-child { font-family: var(--serif); font-size: clamp(1.5rem, 2vw, 2rem); line-height: 1.3; }
+
+.on-style { background: var(--ink); color: var(--paper); padding-top: var(--section); padding-bottom: var(--section); }
+.on-style > .title { font-size: clamp(2.5rem, 4.6vw, 4.75rem); line-height: .95; letter-spacing: -.015em; margin-bottom: var(--s5); }
+.videos { display: grid; grid-template-columns: repeat(3, minmax(0, 22rem)); justify-content: space-between; gap: var(--s4) var(--gap); }
+.clip { margin: 0; }
+.clip-frame { position: relative; display: block; width: 100%; padding: 0; background: var(--bottle-deep); cursor: pointer; }
+.clip-frame video { display: block; width: 100%; height: auto; aspect-ratio: 606 / 1080; object-fit: cover; }
+/* a plain round play mark, gone once it plays */
+.clip-frame::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; border-radius: 50%;
+  background: rgba(244, 241, 234, .92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23171a18'/%3E%3C/svg%3E") 55% 50% / 1.6rem no-repeat;
+  transition: opacity var(--t) var(--curve), transform var(--t) var(--curve);
+}
+.clip-frame:hover::after { transform: scale(1.06); }
+.clip-frame.playing::after { opacity: 0; pointer-events: none; }
+.on-style .caption { color: var(--paper); opacity: .72; }
+.on-style :focus-visible { outline-color: var(--paper); }
+
+.service { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--s4); align-items: start; }
+main > .service + .service { margin-top: clamp(4rem, 8vw, 7rem); }
+.service-head { grid-column: 1 / span 5; display: grid; gap: 1rem; justify-items: start; position: sticky; top: calc(var(--header) + var(--s3)); }
+.service-head .caption { margin: 0; }
+.service-title { font-family: var(--serif); font-weight: 400; font-size: clamp(2.5rem, 4.4vw, 4.5rem); line-height: .95; letter-spacing: -.015em; }
+.service-lede { font-family: var(--serif); font-size: clamp(1.375rem, 1.8vw, 1.75rem); line-height: 1.25; max-width: 18em; }
+.service-body { grid-column: 7 / span 6; display: grid; gap: 1.1rem; justify-items: start; padding-top: var(--s3); box-shadow: inset 0 1px 0 var(--line); }
+.service-body p { font-size: 1.125rem; line-height: 1.6; max-width: 36em; }
+.service-list { list-style: none; margin: 0; padding: 0; width: 100%; }
+.service-list li { padding: .8rem 0; box-shadow: inset 0 -1px 0 var(--line); font-size: 1.0625rem; line-height: 1.5; }
+.service-body .btn { margin-top: var(--s2); }
+.wedding-row { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: var(--s2) 0; }
+.wedding-row figure { margin: 0; }
+
+.booking {
+  margin-top: var(--section); background: var(--bottle); color: var(--paper); padding-top: var(--section); padding-bottom: var(--section);
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--s4); align-items: start;
+}
+.book-head { grid-column: 1 / span 5; display: grid; gap: var(--s3); }
+.book-title { font-family: var(--serif); font-weight: 400; font-size: clamp(2.75rem, 5.6vw, 6rem); line-height: .92; letter-spacing: -.02em; }
+.book-head p { font-size: 1.125rem; line-height: 1.6; opacity: .85; max-width: 26em; }
+.book-form { grid-column: 7 / span 6; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3) var(--gap); }
+.field { display: grid; gap: .45rem; }
+.field > span { font-size: .9375rem; opacity: .8; }
+.field em { font-style: normal; opacity: .7; }
+.field-wide { grid-column: 1 / -1; }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 2.9rem; padding: .55rem 0; background: transparent; border: 0; border-radius: 0;
+  box-shadow: inset 0 -1px 0 rgba(244, 241, 234, .45); font-size: 1.0625rem; transition: box-shadow var(--t-fast) var(--curve);
+}
+.field select { -webkit-appearance: none; appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23f4f1ea' fill='none'/%3E%3C/svg%3E") right .2rem center / .75rem no-repeat; padding-right: 1.5rem; }
+.field select option { color: var(--ink); }
+.field textarea { resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; box-shadow: inset 0 -2px 0 var(--paper); }
+.field [aria-invalid="true"] { box-shadow: inset 0 -2px 0 var(--paper); }
+.book-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-top: var(--s2); }
+.form-msg { min-height: 1.6em; font-size: 1.0625rem; }
+.booking :focus-visible { outline-color: var(--paper); }
+/* the request runs straight into the green footer, a hairline between them */
+main:has(> .booking:last-child) + .site-footer { margin-top: 0; box-shadow: inset 0 1px 0 rgba(244, 241, 234, .18); }
+
+@media (max-width: 1100px) {
+  .eric-story > .title, .story-text { grid-column: 1 / -1; }
+  .eric-story > .title { margin-bottom: var(--s3); }
+  .service-head, .service-body, .book-head, .book-form { grid-column: 1 / -1; }
+  .service-head { position: static; }
+  .videos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .eric-story, .service, .booking { grid-template-columns: 1fr; }
+  .videos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(-1 * var(--edge)); padding: 0 var(--edge); scroll-padding: 0 var(--edge); }
+  .videos::-webkit-scrollbar { display: none; }
+  .clip { flex: none; width: 66vw; scroll-snap-align: start; }
+  .wedding-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .book-form { grid-template-columns: 1fr; }
+}
+
 /* ================= LOOK ================= */
 /* A campaign spread: the look to the left edge, its name large on his green beside the cloth;
    then the pieces as tiles, the fitting on ink, the looks either side as pictures. */
@@ -307,6 +470,7 @@ main > section + section { margin-top: var(--section); }
 .look-missing { padding-top: calc(var(--header) + clamp(4rem, 10vw, 8rem)); min-height: 60svh; display: grid; gap: var(--s3); align-content: start; }
 
 @media (max-width: 1100px) {
+  .look-title { font-size: clamp(2.5rem, 5.6vw, 3.75rem); }
   .pieces { grid-template-columns: repeat(var(--tcols, 2), minmax(0, 1fr)); }
   .fit-line { grid-column: 1 / -1; }
   .look-fitting .btn { grid-column: 1 / -1; justify-self: start; margin-top: var(--s4); }

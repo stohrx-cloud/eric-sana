@@ -1,5 +1,8 @@
 /* Eric Sana — tokens. Colours, type and spacing from docs/DESIGN.md section 6. */
 
+/* Fallbacks sized to the real faces (measured), so text does not move when the fonts arrive. */
+@font-face { font-family: "Bodoni Fallback"; src: local("Georgia"); size-adjust: 101.85%; ascent-override: 110.94%; descent-override: 39.27%; line-gap-override: 0%; }
+@font-face { font-family: "Hanken Fallback"; src: local("Arial"); size-adjust: 99.4%; ascent-override: 100.6%; descent-override: 30.18%; line-gap-override: 0%; }
 @font-face {
   font-family: "Bodoni Moda";
   src: url("../fonts/bodoni-moda.woff2") format("woff2");
@@ -35,8 +38,8 @@
   --line-on-green: rgba(244, 241, 234, .22);
 
   /* Type */
-  --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
-  --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Bodoni Moda", "Bodoni Fallback", "Didot", "Bodoni 72", Georgia, serif;
+  --sans: "Hanken Grotesk", "Hanken Fallback", "Helvetica Neue", Arial, sans-serif;
   --display: clamp(2.75rem, 6vw, 6rem);        /* the one large title per screen */
   --title: clamp(1.75rem, 2.6vw, 2.5rem);      /* section titles and product names */
   --quote: clamp(1.5rem, 2.4vw, 2.25rem);      /* Eric's lines, italic */

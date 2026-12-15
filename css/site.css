@@ -139,7 +139,10 @@ a:hover .arrow, button:hover .arrow { transform: translateX(.3rem); }
 .wordmark .wm-white { position: absolute; inset: 0; opacity: 0; }
 .bag-count { margin-left: .4em; }
 .bag-count::before { content: "("; } .bag-count::after { content: ")"; }
-.bag-count[data-n="0"] { display: none; }
+.bag-count:not([data-n]), .bag-count[data-n="0"] { display: none; }
+/* Pages built by script stay hidden, footer below the fold, until the script has run: nothing jumps on a slow line. */
+[data-wait] main[data-build] { visibility: hidden; min-height: 100svh; animation: unwait 0s 5s forwards; }
+@keyframes unwait { to { visibility: visible; } }
 .menu-btn { display: none; }
 
 /* Over an opening photograph: clear bar, white words, until scrolled. */

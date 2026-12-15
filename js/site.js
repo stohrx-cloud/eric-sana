@@ -3,6 +3,7 @@
   'use strict';
   const ES = (window.ES = window.ES || { products: [], looks: [], brand: {} });
   document.documentElement.classList.remove('no-js');
+  addEventListener('DOMContentLoaded', () => delete document.documentElement.dataset.wait);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   // ---------- lookups ----------

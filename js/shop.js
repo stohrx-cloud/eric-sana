@@ -45,7 +45,7 @@
           const alt = ES.picture(second, sizes, '', { settle: false });
           alt.classList.add('fill', 'alt');
           if (second.kind === 'flat') alt.classList.add('contain');
-          alt.addEventListener('load', () => alt.classList.add('ready'), { once: true });
+          alt.addEventListener('load', () => { alt.classList.add('ready'); tile.classList.add('has-alt'); }, { once: true });
           tile.append(alt);
         }, { once: true });
       }

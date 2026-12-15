@@ -75,7 +75,12 @@ a:hover .arrow, button:hover .arrow { transform: translateX(.3rem); }
 .tile img.on-white { mix-blend-mode: multiply; }
 .tile img.contain { object-fit: contain; padding: 6%; }
 .tile .alt { opacity: 0; transition: opacity var(--t) var(--curve); }
-@media (hover: hover) { a:hover > .tile .alt.ready, .tile:hover .alt.ready { opacity: 1; } }
+/* The first picture fades out as the second fades in: a picture on white is blended, so leaving the first under it shows both at once. */
+.tile.has-alt > img:not(.alt) { transition: opacity var(--t) var(--curve), transform var(--t-slow) var(--curve); }
+@media (hover: hover) {
+  a:hover > .tile .alt.ready, .tile:hover .alt.ready { opacity: 1; }
+  a:hover > .tile.has-alt > img:not(.alt), .tile.has-alt:hover > img:not(.alt) { opacity: 0; }
+}
 
 /* The look and the cloth side by side. */
 .diptych { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }

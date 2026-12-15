@@ -59,22 +59,35 @@
 </div>
 <main id="main" tabindex="-1">
 
-  <section class="look" data-look aria-labelledby="look-title">
-    <div class="look-stage">
-      <div class="look-pair" data-look-pair></div>
-    </div>
-    <div class="look-side">
-      <h1 id="look-title" class="title" data-look-title>Look</h1>
-      <p class="look-count small" data-look-count></p>
-      <ol class="pieces" data-pieces></ol>
-      <div class="look-total">
-        <span>Total</span>
-        <span class="money" data-look-total></span>
+  <section class="look-open" data-look aria-labelledby="look-title">
+    <div class="look-hero" data-look-hero></div>
+    <div class="look-words">
+      <figure class="cloth-fig" data-cloth hidden>
+        <div class="frame"></div>
+        <figcaption class="caption" data-cloth-cap></figcaption>
+      </figure>
+      <div class="look-name">
+        <p class="caption look-no" data-look-no></p>
+        <h1 id="look-title" class="look-title" data-look-title>Look</h1>
+        <p class="look-count" data-look-count></p>
+        <p class="links"><a class="btn btn-paper" href="#pieces">Shop the look</a><a class="link" href="eric.html#book">Book a fitting</a></p>
       </div>
-      <button type="button" class="btn btn-wide" data-add-look>Add the look</button>
-      <p class="look-msg" data-look-msg role="status" aria-live="polite"></p>
-      <p class="look-fitting">Would you rather Eric put it together for you? <a class="link" href="eric.html#book">Book a fitting</a></p>
     </div>
+  </section>
+
+  <section class="look-pieces" id="pieces" aria-labelledby="pieces-title">
+    <h2 id="pieces-title" class="title" data-pieces-title>The pieces</h2>
+    <ol class="pieces" data-pieces></ol>
+    <div class="look-total">
+      <p class="total-line"><span>Total</span> <span class="money" data-look-total></span></p>
+      <button type="button" class="btn" data-add-look>Add the look</button>
+    </div>
+    <p class="look-msg" data-look-msg role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="look-fitting" aria-labelledby="fit-title">
+    <h2 id="fit-title" class="fit-line">Would you rather Eric put it together for you?</h2>
+    <a class="btn btn-paper" href="eric.html#book">Book a fitting</a>
   </section>
 
   <nav class="look-pager" data-look-pager aria-label="Other looks"></nav>

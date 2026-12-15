@@ -82,7 +82,7 @@
     document.querySelector('[data-p-title]').textContent = p.title;
     if (p.madeIn) {
       const m = document.createElement('p');
-      m.className = 'made-in';
+      m.className = 'made-line';
       m.dataset.madeIn = '';
       m.textContent = `Made in ${p.madeIn}`;
       document.querySelector('[data-buy-meta]').append(m);
@@ -198,12 +198,26 @@
       const row = wears.querySelector('[data-wears-row]');
       wears.querySelector('[data-wears-look]').href = `look.html?id=${encodeURIComponent(lk.id)}`;
       const others = lk.pieces.filter(h => h !== p.handle);
-      // tiles keep one width: three columns each up to three pieces, two each for four; five take the whole row
-      const n = others.length;
-      const span = n <= 3 ? 3 * n : n === 4 ? 8 : 12;
+      // the look itself leads the row, then the pieces: one row on a desktop, three across on a tablet
+      const n = others.length + 1, nt = n <= 4 ? n : 3;
       row.style.setProperty('--n', n);
-      wears.style.setProperty('--from', 13 - span);
-      wears.classList.toggle('full', span === 12);
+      row.style.setProperty('--nt', nt);
+      const look = document.createElement('a');
+      look.className = 'wear wear-look';
+      look.href = `look.html?id=${encodeURIComponent(lk.id)}`;
+      const lf = document.createElement('div');
+      lf.className = 'tile';
+      const lname = document.createElement('p');
+      lname.className = 'wear-name';
+      lname.textContent = `The whole look`;
+      const lno = document.createElement('p');
+      lno.className = 'money';
+      lno.textContent = `Look ${String(lk.number).padStart(2, '0')} · ${lk.title}`;
+      look.append(lf, lname, lno);
+      row.append(look);
+      const limg = ES.picture(lk.image, `(max-width: 760px) 42vw, (max-width: 1100px) ${Math.ceil(100 / nt)}vw, ${Math.ceil(96 / n)}vw`, `Look ${lk.number}: ${lk.title}`);
+      limg.classList.add('fill');
+      lf.append(limg);
       others.forEach(h => {
         const q = ES.product(h);
         const el = document.createElement(q.inShop ? 'a' : 'div');
@@ -213,7 +227,7 @@
         tile.className = 'tile';
         const im = q.images[0];
         if (im) {
-          const img = ES.picture(im, `(max-width: 760px) 48vw, (max-width: 1100px) 32vw, ${Math.ceil(span / n * 8.6)}vw`, q.title);
+          const img = ES.picture(im, `(max-width: 760px) 42vw, (max-width: 1100px) ${Math.ceil(100 / nt)}vw, ${Math.ceil(96 / n)}vw`, q.title);
           img.classList.add('fill');
           if (im.kind === 'flat') img.classList.add('contain');
           tile.append(img);

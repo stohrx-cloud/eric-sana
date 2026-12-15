@@ -224,31 +224,43 @@ main > section + section { margin-top: var(--section); }
 }
 
 /* ================= LOOK ================= */
+/* A campaign spread: the look to the left edge, its name large on his green beside the cloth;
+   then the pieces as tiles, the fitting on ink, the looks either side as pictures. */
 
-/* Left: the look beside its cloth, held in view while the pieces scroll past on the right. */
-.look {
-  padding-top: calc(var(--header) + var(--s3));
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start;
+/* 1. The opening. The look is as tall as the screen allows, never past twice its file's pixels. */
+.look-open {
+  --hw: min(calc((100svh - var(--header)) * .75), var(--hcap, 100vw), 52vw);
+  padding: var(--header) 0 0; display: grid; grid-template-columns: var(--hw) minmax(0, 1fr);
 }
-.look-stage {
-  grid-column: 1 / span 8; position: sticky; top: calc(var(--header) + var(--s3));
+/* 3:4 at rest; if the green beside it runs taller, the photo grows with it and loses only its sides */
+.look-hero { position: relative; width: 100%; align-self: stretch; aspect-ratio: 3 / 4; background: var(--stone); overflow: hidden; }
+.look-words {
+  background: var(--bottle); color: var(--paper); padding: clamp(1.5rem, 3.5vw, 3.5rem);
+  display: grid; grid-template-rows: auto minmax(0, 1fr); row-gap: var(--s4);
 }
-.look-pair {
-  /* each frame: half the column, never past half the smaller original (--cap), short enough to stay in view */
-  --half: min(calc((100% - var(--gap)) / 2), var(--cap, 100vw), calc((100svh - var(--header) - 7rem) * .75));
-  display: grid; grid-template-columns: repeat(2, var(--half)); column-gap: var(--gap);
+.look-words :focus-visible { outline-color: var(--paper); }
+/* the close-up: never past twice its pixels, and never taller than two fifths of the screen */
+.cloth-fig { justify-self: end; width: min(var(--ccap, 20rem), 38%, calc((100svh - var(--header)) * .4 * var(--car, .75))); margin: 0; }
+.cloth-fig .frame { aspect-ratio: auto; background: var(--bottle-deep); }
+.cloth-fig .caption, .look-no { color: var(--paper); opacity: .72; }
+.look-name { align-self: end; display: grid; gap: 1.1rem; justify-items: start; }
+.look-no { margin: 0; }
+.look-title {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(3.5rem, 6.2vw, 7.5rem); line-height: .92;
+  letter-spacing: -.02em; font-variation-settings: "opsz" 96; max-width: 8em;
 }
-.look-pair.single { grid-template-columns: var(--half); }
-.look-side { grid-column: 9 / span 4; padding: 0 0 var(--s4) clamp(0rem, 2vw, 2rem); }
-.look-side .title { font-size: clamp(2.25rem, 3.6vw, 3.5rem); line-height: 1.02; }
-.look-count { margin-top: .75rem; font-size: 1.0625rem; }
-.pieces { list-style: none; margin: var(--s4) 0 0; padding: 0; box-shadow: inset 0 1px 0 var(--line); }
-.piece { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: var(--s3); padding: var(--s3) 0; box-shadow: inset 0 -1px 0 var(--line); }
-.piece-thumb { width: 5.5rem; }
-.piece-body { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); align-content: start; justify-items: start; row-gap: .3rem; }
+.look-count { font-size: 1.1875rem; }
+.look-name .links { align-items: center; row-gap: .9rem; margin-top: .5rem; }
+
+/* 2. The pieces: tiles in one row of up to four, two rows of three for six. */
+.look-pieces > .title { font-size: clamp(2.5rem, 4.6vw, 4.75rem); line-height: .95; letter-spacing: -.015em; margin-bottom: var(--s4); }
+.pieces { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--s5) var(--gap); }
+.piece { display: grid; align-content: start; row-gap: 1.1rem; }
+.piece-thumb { width: 100%; }
+.piece-body { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); align-content: start; justify-items: start; row-gap: .3rem; }
 .piece-body > * { grid-column: 2; }
-.piece-body > .piece-no { grid-column: 1; grid-row: 1; font-family: var(--serif); font-size: 1.25rem; line-height: 1.2; color: var(--quiet); }
-.piece-title { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; line-height: 1.2; }
+.piece-body > .piece-no { grid-column: 1; grid-row: 1; font-family: var(--serif); font-size: clamp(1.375rem, 1.8vw, 1.75rem); line-height: 1.15; color: var(--quiet); }
+.piece-title { font-family: var(--serif); font-weight: 400; font-size: clamp(1.375rem, 1.8vw, 1.75rem); line-height: 1.15; }
 .piece-title a { text-decoration: underline 1px transparent; text-underline-offset: .22em; transition: text-decoration-color var(--t) var(--curve); }
 .piece-title a:hover { text-decoration-color: currentColor; }
 .was { text-decoration: line-through; color: var(--quiet); margin-right: .3rem; }
@@ -262,52 +274,79 @@ main > section + section { margin-top: var(--section); }
 .size:disabled { color: var(--quiet); text-decoration: line-through; opacity: .55; cursor: not-allowed; }
 .piece-foot { display: flex; align-items: baseline; gap: 1rem; margin-top: .65rem; min-height: 1.6rem; }
 .piece-msg { font-size: .9375rem; }
-.look-total { display: flex; justify-content: space-between; align-items: baseline; padding: var(--s3) 0; font-family: var(--serif); font-size: 1.5rem; }
-.look-msg { min-height: 1.6em; margin-top: .9rem; }
-.look-fitting { margin-top: var(--s2); }
-.look-pager {
-  margin-top: var(--section); padding: var(--s3) var(--edge) 0; box-shadow: inset 0 1px 0 var(--line);
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; gap: var(--gap);
+.look-total {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--gap); flex-wrap: wrap;
+  margin-top: var(--s5); padding-top: var(--s4); box-shadow: inset 0 1px 0 var(--line);
 }
-.look-pager a:not(.link) { font-family: var(--serif); font-size: 1.25rem; }
-.look-pager a:not(.link):hover { opacity: .7; }
-.pager-next { justify-self: end; text-align: right; }
+.total-line { display: flex; align-items: baseline; gap: 1.25rem; font-family: var(--serif); font-size: clamp(2.25rem, 3.6vw, 3.75rem); line-height: 1; }
+.total-line span:first-child { font-family: var(--sans); font-size: 1.0625rem; color: var(--quiet); }
+.look-total .btn { min-width: min(20rem, 100%); }
+.look-msg { min-height: 1.6em; margin-top: .9rem; text-align: right; }
+
+/* 3. The fitting: its own band on ink. */
+.look-fitting {
+  background: var(--ink); color: var(--paper); padding-top: clamp(4rem, 9vw, 8rem); padding-bottom: clamp(4rem, 9vw, 8rem);
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end;
+}
+.fit-line { grid-column: 1 / span 8; font-family: var(--serif); font-weight: 400; font-size: clamp(2.25rem, 4.4vw, 4.75rem); line-height: .98; letter-spacing: -.015em; }
+.look-fitting .btn { grid-column: 10 / span 3; justify-self: end; }
+.look-fitting :focus-visible { outline-color: var(--paper); }
+
+/* 4. The looks either side, as pictures. */
+.look-pager {
+  padding: clamp(4rem, 8vw, 7rem) var(--edge) 0;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start;
+}
+.pager-look { display: block; }
+.pager-look .frame { transition: opacity var(--t) var(--curve); }
+.pager-look:hover .frame { opacity: .9; }
+.pager-prev { grid-column: 1 / span 3; }
+.pager-next { grid-column: 10 / span 3; text-align: right; }
+.pager-all { grid-column: 5 / span 4; justify-self: center; align-self: center; }
+.pager-name { margin-top: .9rem; font-family: var(--serif); font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.25; }
 .look-missing { padding-top: calc(var(--header) + clamp(4rem, 10vw, 8rem)); min-height: 60svh; display: grid; gap: var(--s3); align-content: start; }
 
 @media (max-width: 1100px) {
-  .look-stage { grid-column: 1 / span 6; }
-  .look-side { grid-column: 7 / span 6; }
+  .pieces { grid-template-columns: repeat(var(--tcols, 2), minmax(0, 1fr)); }
+  .fit-line { grid-column: 1 / -1; }
+  .look-fitting .btn { grid-column: 1 / -1; justify-self: start; margin-top: var(--s4); }
 }
 @media (max-width: 760px) {
-  .look { grid-template-columns: 1fr; padding-top: var(--header); padding-left: 0; padding-right: 0; }
-  .look-stage { position: static; grid-column: 1; }
-  .look-pair { grid-template-columns: 1fr; row-gap: .75rem; }
-  .look-pair .look-fig .frame { aspect-ratio: 3 / 4; }
-  .look-pair .cloth-fig .frame { aspect-ratio: auto; height: 28svh; }
-  .look-pair .caption { padding: 0 var(--edge); }
-  .look-side { grid-column: 1; margin-top: var(--s4); padding: 0 var(--edge) 0; }
-  .look-pager { grid-template-columns: 1fr 1fr; }
-  .pager-all { grid-column: 1 / -1; grid-row: 2; justify-self: center; margin-top: var(--s3); }
-  .look-pager a:not(.link) { font-size: 1.0625rem; }
+  .look-open { grid-template-columns: 1fr; }
+  .look-hero { width: 100%; }
+  .look-words { grid-template-rows: auto; padding: var(--s4) var(--edge) var(--s5); }
+  .look-name { order: -1; }
+  .cloth-fig { width: min(var(--ccap, 20rem), 64%); }
+  .look-title { font-size: clamp(2.75rem, 12vw, 4.5rem); }
+  .pieces { grid-template-columns: 1fr; gap: 0; box-shadow: inset 0 1px 0 var(--line); }
+  .piece { grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--s3); padding: var(--s3) 0; box-shadow: inset 0 -1px 0 var(--line); }
+  .piece-title, .piece-body > .piece-no { font-size: 1.25rem; }
+  .look-total .btn { width: 100%; }
+  .look-msg { text-align: left; }
+  .fit-line { font-size: clamp(1.875rem, 8vw, 2.5rem); }
+  .look-pager { grid-template-columns: 1fr 1fr; row-gap: var(--s4); }
+  .pager-prev { grid-column: 1; } .pager-next { grid-column: 2; }
+  .pager-all { grid-column: 1 / -1; grid-row: 2; }
 }
 
 /* ================= PRODUCT ================= */
 
 /* Left: the pictures in their own shapes, stacked. Right: the buying column, held in view. */
 .product {
-  padding: calc(var(--header) + var(--s3)) var(--edge) 0;
+  padding: var(--header) var(--edge) 0 0;
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start;
 }
-.gallery { grid-column: 1 / span 7; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start; }
+/* the pictures run to the left edge, four pixels apart, like a lookbook spread */
+.gallery { grid-column: 1 / span 7; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; align-items: start; }
 .shot { position: relative; display: block; width: 100%; max-width: var(--max, none); background: var(--stone); overflow: hidden; cursor: zoom-in; padding: 0; }
 .shot.lead, .gallery.one .shot { grid-column: 1 / -1; }
 .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .shot img.on-white { mix-blend-mode: multiply; }
 .gallery-count { display: none; }
-.buy { grid-column: 9 / span 4; position: sticky; top: calc(var(--header) + var(--s3)); padding-bottom: var(--s4); }
-.buy .title { font-size: clamp(2rem, 3vw, 2.75rem); line-height: 1.04; }
-.made-in { margin-top: .7rem; color: var(--quiet); }
-.price { margin-top: var(--s3); font-family: var(--serif); font-size: 1.625rem; line-height: 1.1; }
+.buy { grid-column: 9 / span 4; position: sticky; top: var(--header); padding: clamp(1.5rem, 3vw, 3rem) 0 var(--s4); }
+.buy .title { font-size: clamp(3rem, 4.6vw, 5.25rem); line-height: .94; letter-spacing: -.02em; font-variation-settings: "opsz" 96; }
+.made-line { margin-top: 1rem; color: var(--quiet); }
+.price { margin-top: var(--s3); font-family: var(--serif); font-size: clamp(1.75rem, 2.2vw, 2.25rem); line-height: 1.1; }
 .choose { margin-top: var(--s4); padding-top: var(--s3); box-shadow: inset 0 1px 0 var(--line); }
 .choose-line span, .size-head > span { color: var(--quiet); margin-right: .4rem; }
 .size-head { display: flex; justify-content: space-between; align-items: baseline; margin-top: var(--s3); }
@@ -320,18 +359,16 @@ main > section + section { margin-top: var(--section); }
 .colours .size { padding: 0 .9rem; }
 .folds { margin-top: var(--s4); }
 
-/* Below: the rest of the look. */
-.wears {
-  margin-top: var(--section); padding: var(--s3) var(--edge) 0; box-shadow: inset 0 1px 0 var(--line);
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start;
-}
-.wears .section-head { grid-column: 1 / var(--from, 4); display: grid; gap: var(--s2); justify-items: start; align-content: start; padding-right: var(--gap); }
-.wears-row { grid-column: var(--from, 4) / -1; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: var(--gap); }
-.wears.full .section-head { grid-column: 1 / -1; padding-bottom: var(--s3); }
-.wears.full .wears-row { grid-column: 1 / -1; }
+/* Below: on ink, the whole look and then the pieces Eric wears with it, one row. */
+.wears { margin-top: var(--section); padding-top: clamp(4rem, 8vw, 7rem); padding-bottom: clamp(3.5rem, 6vw, 5rem); background: var(--ink); color: var(--paper); }
+.wears .section-head { margin-bottom: var(--s4); align-items: end; }
+.wears .section-head .title { font-size: clamp(2.5rem, 4.6vw, 4.75rem); line-height: .95; letter-spacing: -.015em; }
+.wears :focus-visible { outline-color: var(--paper); }
+.wears-row { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: var(--gap); }
 .wear { display: block; }
-.wear-name { margin-top: .8rem; font-family: var(--serif); font-size: 1.125rem; line-height: 1.25; }
-.wear .money { margin-top: .2rem; color: var(--quiet); }
+.wears .tile { background: var(--stone); }
+.wear-name { margin-top: .9rem; font-family: var(--serif); font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.25; }
+.wear .money { margin-top: .2rem; opacity: .72; }
 a.wear:hover .wear-name { text-decoration: underline 1px; text-underline-offset: .22em; }
 
 /* Viewer and size guide */
@@ -349,8 +386,7 @@ a.wear:hover .wear-name { text-decoration: underline 1px; text-underline-offset:
 @media (max-width: 1100px) {
   .gallery { grid-column: 1 / span 6; grid-template-columns: 1fr; }
   .buy { grid-column: 7 / span 6; padding-left: clamp(0rem, 2vw, 1.5rem); }
-  .wears .section-head { grid-column: 1 / -1; padding-bottom: var(--s3); }
-  .wears-row { grid-column: 1 / -1; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
+  .wears-row { grid-template-columns: repeat(var(--nt, 3), minmax(0, 1fr)); row-gap: var(--s4); }
 }
 @media (max-width: 760px) {
   .product { grid-template-columns: 1fr; padding: var(--header) 0 0; }
@@ -365,7 +401,8 @@ a.wear:hover .wear-name { text-decoration: underline 1px; text-underline-offset:
   .gallery.one { justify-content: center; }
   .gallery-count { display: block; padding: .6rem var(--edge) 0; text-align: right; font-variant-numeric: tabular-nums; }
   .buy { grid-column: 1; position: static; padding: var(--s4) var(--edge) 0; }
-  .wears { grid-template-columns: 1fr; }
+  .buy .title { font-size: clamp(2.5rem, 11vw, 3.5rem); }
+  .wears .section-head { display: grid; justify-items: start; gap: var(--s2); }
   /* a swiped row, so an odd count never leaves a hole */
   .wears-row {
     display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;

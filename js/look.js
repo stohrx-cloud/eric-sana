@@ -1,4 +1,5 @@
-/* One look: the photo beside its cloth, and every piece in it with a size, a price and Add. */
+/* One look: the photo to the left edge, its name on his green beside the cloth,
+   then every piece in it as a tile with a size, a price and Add. */
 (function () {
   'use strict';
   const ES = window.ES;
@@ -20,47 +21,45 @@
       : ES.money(p.price);
   }
 
-  function figure(cls, im, alt, caption) {
-    const fig = document.createElement('figure');
-    fig.className = cls;
-    const frame = document.createElement('div');
-    frame.className = 'frame';
-    const cap = document.createElement('figcaption');
-    cap.className = 'caption';
-    cap.textContent = caption;
-    fig.append(frame, cap);
-    return { fig, frame, im, alt };
-  }
-
   function init() {
     const lk = ES.look(ES.param('id') || '');
     if (!lk) return missing();
     const lead = lk.lead && ES.product(lk.lead);
     document.title = `${lk.title} — Look ${pad(lk.number)} — Eric Sana`;
 
-    // ---- the look beside its cloth ----
-    const stage = document.querySelector('.look-stage');
-    const pair = document.querySelector('[data-look-pair]');
-    const city = lead && lead.madeIn ? ' · ' + lead.madeIn.split(',')[0] : '';
-    const figs = [figure('look-fig', lk.image, `Look ${lk.number}: ${lk.title}`, `Look ${pad(lk.number)} · ${lead ? lead.title : lk.title}${city}`)];
+    // ---- the look to the left edge; the title on his green beside the cloth ----
+    const open = document.querySelector('.look-open');
+    // never past twice the file's pixels: the frame is capped at half the original's width
+    open.style.setProperty('--hcap', lk.image.w / 2 + 'px');
+    ES.fill(document.querySelector('[data-look-hero]'), lk.image, `Look ${lk.number}: ${lk.title}`, { eager: true });
     if (lk.cloth) {
       const of = ES.product(lk.cloth.of);
-      figs.push(figure('cloth-fig', lk.cloth, `Close-up of the ${of ? of.title : 'cloth'}`, `Close-up · ${of ? of.title : 'the cloth'}`));
-    } else pair.classList.add('single');
-    // Never show a picture past twice its size on screen: cap each frame at half the smaller original.
-    const cap = Math.min(...figs.map(f => f.im.w)) / 2;
-    stage.style.setProperty('--cap', cap + 'px');
-    figs.forEach(f => pair.append(f.fig));
-    figs.forEach(f => ES.fill(f.frame, f.im, f.alt, { eager: true }));
+      const fig = document.querySelector('[data-cloth]');
+      fig.hidden = false;
+      fig.style.setProperty('--ccap', lk.cloth.w / 2 + 'px');
+      fig.style.setProperty('--car', (lk.cloth.w / lk.cloth.h).toFixed(3));
+      const frame = fig.querySelector('.frame');
+      frame.style.aspectRatio = `${lk.cloth.w} / ${lk.cloth.h}`;
+      fig.querySelector('[data-cloth-cap]').textContent = `Close-up · ${of ? of.title : 'the cloth'}`;
+      ES.fill(frame, lk.cloth, `Close-up of the ${of ? of.title : 'cloth'}`, { eager: true });
+    }
 
     // ---- title and count ----
+    const city = lead && lead.madeIn ? ' · ' + lead.madeIn.split(',')[0] : '';
+    const sum = lk.pieces.reduce((n, h) => n + ES.product(h).price, 0);
+    document.querySelector('[data-look-no]').textContent = `Look ${pad(lk.number)} of ${ES.looks.length}${city}`;
     document.querySelector('[data-look-title]').textContent = lk.title;
     document.querySelector('[data-look-count]').textContent =
-      `Look ${pad(lk.number)} of ${ES.looks.length} · ${WORDS[lk.pieces.length] || lk.pieces.length} pieces`;
+      `${WORDS[lk.pieces.length] || lk.pieces.length} pieces · ${ES.money(sum)}`;
+    document.querySelector('[data-pieces-title]').textContent = `The ${(WORDS[lk.pieces.length] || String(lk.pieces.length)).toLowerCase()} pieces`;
 
     // ---- the pieces ----
     const chosen = new Map();   // handle -> size label, '' for a piece without sizes, null when not chosen yet
     const list = document.querySelector('[data-pieces]');
+    // one row of up to four; six make two rows of three
+    const cols = lk.pieces.length <= 4 ? lk.pieces.length : 3;
+    list.style.setProperty('--cols', cols);
+    list.style.setProperty('--tcols', cols === 4 ? 2 : cols);
     const rows = lk.pieces.map((h, i) => {
       const p = ES.product(h);
       const li = document.createElement('li');
@@ -70,7 +69,14 @@
       const thumb = document.createElement(p.inShop ? 'a' : 'div');
       thumb.className = 'piece-thumb tile';
       if (p.inShop) { thumb.href = href; thumb.tabIndex = -1; thumb.setAttribute('aria-hidden', 'true'); }
-      if (p.images[0]) thumb.append(ES.picture(p.images[0], '96px', '', { settle: false }));
+      // the look's own jacket is already large above: its tile shows it on its own where a flat shot exists
+      const im = (h === lk.lead && p.images.find(x => x.kind === 'flat')) || p.images[0];
+      if (im) {
+        const img = ES.picture(im, `(max-width: 760px) 34vw, (max-width: 1100px) ${Math.ceil(96 / cols)}vw, ${Math.ceil(92 / cols)}vw`, '');
+        img.classList.add('fill');
+        if (im.kind === 'flat') img.classList.add('contain');
+        thumb.append(img);
+      }
       const name = p.inShop ? `<a href="${href}">${ES.esc(p.title)}</a>` : ES.esc(p.title);
       const body = document.createElement('div');
       body.className = 'piece-body';
@@ -139,8 +145,7 @@
     }
 
     // ---- total and Add the look ----
-    const total = lk.pieces.reduce((n, h) => n + ES.product(h).price, 0);
-    document.querySelector('[data-look-total]').textContent = ES.money(total);
+    document.querySelector('[data-look-total]').textContent = ES.money(sum);
     const lookMsg = document.querySelector('[data-look-msg]');
     const named = list => {
       const t = list.map(r => 'the ' + r.p.title);
@@ -165,11 +170,26 @@
     const all = ES.looks.slice().sort((a, b) => a.number - b.number);
     const at = all.indexOf(lk);
     const prev = all[(at - 1 + all.length) % all.length], next = all[(at + 1) % all.length];
-    const label = x => `Look ${pad(x.number)} · ${ES.esc(x.title)}`;
-    document.querySelector('[data-look-pager]').innerHTML = `
-      <a class="pager-prev" href="look.html?id=${encodeURIComponent(prev.id)}"><span aria-hidden="true">←</span> ${label(prev)}</a>
-      <a class="pager-all link" href="looks.html">All fifteen looks</a>
-      <a class="pager-next" href="look.html?id=${encodeURIComponent(next.id)}">${label(next)} <span aria-hidden="true">→</span></a>`;
+    const pager = document.querySelector('[data-look-pager]');
+    const side = (x, cls, words) => {
+      const a = document.createElement('a');
+      a.className = 'pager-look ' + cls;
+      a.href = `look.html?id=${encodeURIComponent(x.id)}`;
+      const frame = document.createElement('div');
+      frame.className = 'frame';
+      const cap = document.createElement('p');
+      cap.className = 'pager-name';
+      cap.innerHTML = words.replace('%', `Look ${pad(x.number)} · ${ES.esc(x.title)}`);
+      a.append(frame, cap);
+      return { a, frame, x };
+    };
+    const sides = [side(prev, 'pager-prev', '<span aria-hidden="true">←</span> %'), side(next, 'pager-next', '% <span aria-hidden="true">→</span>')];
+    const all15 = document.createElement('a');
+    all15.className = 'pager-all link';
+    all15.href = 'looks.html';
+    all15.textContent = 'All fifteen looks';
+    pager.append(sides[0].a, all15, sides[1].a);
+    sides.forEach(s => ES.fill(s.frame, s.x.image, `Look ${s.x.number}: ${s.x.title}`));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

@@ -24,7 +24,8 @@
   ES.widths = im => {
     const w = im.w, out = [Math.min(640, w), Math.min(1280, w)];
     if (w > 1280) out.push(Math.min(2000, w));
-    return [...new Set(out)].map((x, i) => ({ w: x, file: `${im.base}-${[640, 1280, 2000][i]}.webp` }));
+    if (w >= 3000) out.push(Math.min(3200, w));   // only the few pictures that fill a wide screen
+    return [...new Set(out)].map((x, i) => ({ w: x, file: `${im.base}-${[640, 1280, 2000, 3200][i]}.webp` }));
   };
   ES.src = (im, want = 1280) => {
     const ws = ES.widths(im);

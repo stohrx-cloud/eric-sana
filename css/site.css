@@ -146,6 +146,10 @@ a:hover .arrow, button:hover .arrow { transform: translateX(.3rem); }
 body[data-header="over"] .site-header:not(.scrolled):not(.solid) { background: transparent; color: #fff; box-shadow: none; }
 body[data-header="over"] .site-header:not(.scrolled):not(.solid) .wm-white { opacity: 1; }
 body[data-header="over"] .site-header:not(.scrolled):not(.solid) .wm-ink { opacity: 0; }
+/* Over the light wall of the campaign photo: clear bar, ink words, until scrolled. */
+@media (min-width: 1101px) {   /* phones keep the paper bar: there the photo is his face */
+  body[data-header="campaign"] .site-header:not(.scrolled):not(.solid) { background: transparent; box-shadow: none; }
+}
 
 .sig { position: relative; }
 .sig-menu {
